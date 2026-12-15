@@ -2,8 +2,8 @@ vcpkg_check_linkage(ONLY_STATIC_LIBRARY)
 vcpkg_from_github(
   OUT_SOURCE_PATH SOURCE_PATH
   REPO qdrvm/qtils
-  REF refs/tags/v0.1.6
-  SHA512 7f4bcc40f1201b40510b9f9f5aee6c65b4f611b5b001e7e0996f3b9cdd852c388ceed29cb3a3d3302f90edee7dd62422e33c712752c58dc9b2a95141169d8fec
+  REF 67a746180bfeb8136b90e468299a0bfda9def5c8
+  SHA512 d85b3b844d92bc893350b9e960ed43a09de03e354bb27b28ab2f0eeaec531003d024100789e5f73ed7aa46841489af8afd3833796714d287e6a350bff94fce6d
 )
 vcpkg_cmake_configure(SOURCE_PATH "${SOURCE_PATH}")
 vcpkg_cmake_install()

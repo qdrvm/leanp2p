@@ -153,7 +153,7 @@ namespace libp2p::network {
     SL_TRACE(log_,
              "New stream to {} for {} (peer info)",
              p.id.toBase58().substr(46),
-             fmt::join(protocols, " "));
+             fmt::format("{}", fmt::join(protocols, " ")));
     BOOST_OUTCOME_CO_TRY(auto conn, co_await dial(p));
     co_return co_await newStream(conn, protocols);
   }
