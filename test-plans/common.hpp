@@ -16,13 +16,13 @@
 #include <qtils/outcome.hpp>
 #include <string>
 
-#define TRY_OR_SL_FATAL(r, log, format, ...)                        \
-  ({                                                                \
-    auto __r = (r);                                                 \
-    if (not __r.has_value()) {                                      \
-      SL_FATAL(log, format, __VA_ARGS__ __VA_OPT__(, ) __r.error()) \
-    }                                                               \
-    __r.value();                                                    \
+#define TRY_OR_SL_FATAL(r, log, format, ...)                         \
+  ({                                                                 \
+    auto __r = (r);                                                  \
+    if (not __r.has_value()) {                                       \
+      SL_FATAL(log, format, __VA_ARGS__ __VA_OPT__(, ) __r.error()); \
+    }                                                                \
+    __r.value();                                                     \
   })
 
 struct redisContext;

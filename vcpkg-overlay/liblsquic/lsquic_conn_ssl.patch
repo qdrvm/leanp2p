@@ -1,8 +1,8 @@
 diff --git a/include/lsquic.h b/include/lsquic.h
-index 389fbcc..c38d027 100644
+index f1838af..ffedd2b 100644
 --- a/include/lsquic.h
 +++ b/include/lsquic.h
-@@ -1671,6 +1671,10 @@ int lsquic_stream_close(lsquic_stream_t *s);
+@@ -1880,6 +1880,10 @@ int lsquic_stream_close(lsquic_stream_t *s);
  int
  lsquic_stream_has_unacked_data (lsquic_stream_t *s);
  
@@ -14,7 +14,7 @@ index 389fbcc..c38d027 100644
   * Get certificate chain returned by the server.  This can be used for
   * server certificate verification.
 diff --git a/src/liblsquic/lsquic_conn.c b/src/liblsquic/lsquic_conn.c
-index f76550d..31e5285 100644
+index 7e1e217..93bf6c9 100644
 --- a/src/liblsquic/lsquic_conn.c
 +++ b/src/liblsquic/lsquic_conn.c
 @@ -128,6 +128,12 @@ lsquic_conn_crypto_alg_keysize (const lsquic_conn_t *lconn)
@@ -31,7 +31,7 @@ index f76550d..31e5285 100644
  lsquic_conn_get_server_cert_chain (struct lsquic_conn *lconn)
  {
 diff --git a/src/liblsquic/lsquic_enc_sess.h b/src/liblsquic/lsquic_enc_sess.h
-index f45c15f..3505fbd 100644
+index 40452ee..7798deb 100644
 --- a/src/liblsquic/lsquic_enc_sess.h
 +++ b/src/liblsquic/lsquic_enc_sess.h
 @@ -115,6 +115,9 @@ struct enc_session_funcs_common
@@ -45,10 +45,10 @@ index f45c15f..3505fbd 100644
      (*esf_get_server_cert_chain) (enc_session_t *);
  
 diff --git a/src/liblsquic/lsquic_enc_sess_ietf.c b/src/liblsquic/lsquic_enc_sess_ietf.c
-index 66329c1..076c4c5 100644
+index d98fd42..b8cc4b6 100644
 --- a/src/liblsquic/lsquic_enc_sess_ietf.c
 +++ b/src/liblsquic/lsquic_enc_sess_ietf.c
-@@ -2519,6 +2519,13 @@ iquic_esf_global_cleanup (void)
+@@ -2584,6 +2584,13 @@ iquic_esf_global_cleanup (void)
  }
  
  
@@ -62,19 +62,19 @@ index 66329c1..076c4c5 100644
  static struct stack_st_X509 *
  iquic_esf_get_server_cert_chain (enc_session_t *enc_session_p)
  {
-@@ -2744,6 +2751,7 @@ const struct enc_session_funcs_common lsquic_enc_session_common_ietf_v1 =
+@@ -2866,6 +2873,7 @@ const struct enc_session_funcs_common lsquic_enc_session_common_ietf_v1 =
      .esf_global_cleanup  = iquic_esf_global_cleanup,
      .esf_global_init     = iquic_esf_global_init,
      .esf_tag_len         = IQUIC_TAG_LEN,
 +    .esf_get_ssl         = iquic_esf_get_ssl,
      .esf_get_server_cert_chain
                           = iquic_esf_get_server_cert_chain,
-     .esf_get_sni         = iquic_esf_get_sni,
-@@ -2763,6 +2771,7 @@ const struct enc_session_funcs_common lsquic_enc_session_common_ietf_v1_no_flush
+     .esf_get_full_peer_cert_chain
+@@ -2887,6 +2895,7 @@ const struct enc_session_funcs_common lsquic_enc_session_common_ietf_v1_no_flush
      .esf_global_cleanup  = iquic_esf_global_cleanup,
      .esf_global_init     = iquic_esf_global_init,
      .esf_tag_len         = IQUIC_TAG_LEN,
 +    .esf_get_ssl         = iquic_esf_get_ssl,
      .esf_get_server_cert_chain
                           = iquic_esf_get_server_cert_chain,
-     .esf_get_sni         = iquic_esf_get_sni,
+     .esf_get_full_peer_cert_chain

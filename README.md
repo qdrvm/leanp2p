@@ -24,10 +24,10 @@ Tip (macOS): install tools via Homebrew: `brew install cmake ninja git`
 
 This project uses vcpkg in manifest mode via the CMake toolchain. You don’t need to "integrate" globally, but you must have vcpkg cloned and bootstrapped, and `VCPKG_ROOT` set.
 
-1) Clone and bootstrap
+1) Clone and bootstrap (use the release tag matching the baseline in `vcpkg-configuration.json`)
 
 ```sh
-git clone https://github.com/microsoft/vcpkg.git "$HOME/vcpkg"
+git clone --branch 2026.10.16 https://github.com/microsoft/vcpkg.git "$HOME/vcpkg"
 "$HOME/vcpkg"/bootstrap-vcpkg.sh
 ```
 
