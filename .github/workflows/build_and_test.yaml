@@ -18,7 +18,7 @@ on:
 
 env:
   USE_CACHE: ${{ github.event.inputs.use_cache || 'true' }}
-  CACHE_VERSION: v02
+  CACHE_VERSION: v03
   CACHE_PATH: |
     ~/.hunter
     ~/.cache/pip

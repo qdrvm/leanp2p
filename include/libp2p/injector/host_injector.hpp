@@ -28,6 +28,16 @@
 #include <libp2p/protocol/gossip/config.hpp>
 #include <libp2p/protocol_muxer/multiselect.hpp>
 
+#include <boost/asio/io_context.hpp>
+
+// Newer Boost.Asio has `template <class Allocator> io_context(const
+// Allocator&)`, which Boost.DI picks as the greediest constructor. Force the
+// default constructor instead.
+template <>
+struct boost::di::ctor_traits<boost::asio::io_context> {
+  BOOST_DI_INJECT_TRAITS();
+};
+
 namespace libp2p::injector {
 
   /**
