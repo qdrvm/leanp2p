@@ -7,20 +7,18 @@ endif()
 vcpkg_from_github(OUT_SOURCE_PATH SOURCE_PATH
     REPO litespeedtech/lsquic
     REF v${VERSION}
-    SHA512 40d742779bfa2dc6fdaf0ee8e9349498d373dcffcc6dd27867c18d87309a288ea6811d693043b5d98364d816b818b49445214497475844201241193c0f37b349
+    SHA512 60459c8ee5e8a3b685333a150e34e1e091dee5a7a99f73a0a366390d796c937f751e035d10af393690cc704d2e0633a870614e0f465ab311d4fb0a1d65309e9e
     HEAD_REF master
     PATCHES 
-        disable-asan.patch
-        fix-found-boringssl.patch
         lsquic_conn_ssl.patch
 )
 
-# Submodules
+# Submodules, at the commits lsquic v${VERSION} pins
 vcpkg_from_github(OUT_SOURCE_PATH LSQPACK_SOURCE_PATH
     REPO litespeedtech/ls-qpack
-    REF v2.5.3
+    REF v2.7.0
     HEAD_REF master
-    SHA512 f90502c763abc84532f33d1b8f952aea7869e4e0c5f6bd344532ddd51c4a180958de4086d88b9ec96673a059c806eec9e70007651d4d4e1a73395919dee47ce0
+    SHA512 2f2596486bb505feb3899ec20a94c52c1ee4b2bcda28f506f6ba5302dd3997fd18150a78428a3fd1944a5ba5ab17cc9b0c73ede9e90d3cf9dddf7bc2ab708438
 )
 if(NOT EXISTS "${SOURCE_PATH}/src/ls-hpack/CMakeLists.txt")
     file(REMOVE_RECURSE "${SOURCE_PATH}/src/liblsquic/ls-qpack")
@@ -29,9 +27,9 @@ endif()
 
 vcpkg_from_github(OUT_SOURCE_PATH LSHPACK_SOURCE_PATH
     REPO litespeedtech/ls-hpack
-    REF v2.3.2
+    REF v2.3.5
     HEAD_REF master
-    SHA512 45d6c8296e8eee511e6a083f89460d5333fc9a49bc078dac55fdec6c46db199de9f150379f02e054571f954a5e3c79af3864dbc53dc57d10a8d2ed26a92d4278
+    SHA512 acb6608d20586b2d842023245936c751387f2ee35cfe02ef97f649a20faae192e44ff699967810f0839b2b68b2fff7f33c39c38c82159625855a3d592708cfbf
 )
 if(NOT EXISTS "${SOURCE_PATH}/src/lshpack/CMakeLists.txt")
     file(REMOVE_RECURSE "${SOURCE_PATH}/src/lshpack")
@@ -43,19 +41,30 @@ vcpkg_find_acquire_program(PERL)
 
 string(COMPARE EQUAL "${VCPKG_LIBRARY_LINKAGE}" "dynamic" LSQUIC_SHARED_LIB)
 
+foreach(lib IN ITEMS ssl crypto)
+  find_library(BORINGSSL_${lib}_RELEASE NAMES ${lib}
+      PATHS "${CURRENT_INSTALLED_DIR}/lib" NO_DEFAULT_PATH REQUIRED)
+  find_library(BORINGSSL_${lib}_DEBUG NAMES ${lib}d ${lib}
+      PATHS "${CURRENT_INSTALLED_DIR}/debug/lib" NO_DEFAULT_PATH REQUIRED)
+endforeach()
+
 vcpkg_cmake_configure(
   SOURCE_PATH "${SOURCE_PATH}"
   OPTIONS
     "-DPERL=${PERL}"
     "-DPERL_EXECUTABLE=${PERL}"
     "-DLSQUIC_SHARED_LIB=${LSQUIC_SHARED_LIB}"
-    "-DBORINGSSL_INCLUDE=${CURRENT_INSTALLED_DIR}/include"
+    -DLSQUIC_LIBSSL=BORINGSSL
+    "-DSSLLIB_INCLUDE=${CURRENT_INSTALLED_DIR}/include"
+    -DLSQUIC_ASAN=OFF
     -DLSQUIC_BIN=OFF
     -DLSQUIC_TESTS=OFF
   OPTIONS_RELEASE
-    "-DBORINGSSL_LIB=${CURRENT_INSTALLED_DIR}/lib"
+    "-DLIBSSL_LIB_ssl=${BORINGSSL_ssl_RELEASE}"
+    "-DLIBSSL_LIB_crypto=${BORINGSSL_crypto_RELEASE}"
   OPTIONS_DEBUG
-    "-DBORINGSSL_LIB=${CURRENT_INSTALLED_DIR}/debug/lib"
+    "-DLIBSSL_LIB_ssl=${BORINGSSL_ssl_DEBUG}"
+    "-DLIBSSL_LIB_crypto=${BORINGSSL_crypto_DEBUG}"
     -DLSQUIC_DEVEL=ON
 )
 
@@ -75,4 +84,3 @@ vcpkg_install_copyright(FILE_LIST
 
 # Remove duplicated include directory
 file(REMOVE_RECURSE "${CURRENT_PACKAGES_DIR}/debug/include")
-
